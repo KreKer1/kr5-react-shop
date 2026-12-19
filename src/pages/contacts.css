@@ -1,0 +1,127 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: 24px;
+}
+.contact-page h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.contact-support.panel {
+  padding: clamp(22px, 3vw, 38px);
+  background-image: radial-gradient(ellipse at 12% -10%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
+}
+.contact-book, .contact-news img { display: block; image-rendering: pixelated; }
+.contact-book { margin: 0 0 26px; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 16%)); }
+.contact-support p { margin: 12px 0 22px; line-height: 1.65; }
+.contact-support .btn { max-width: 100%; }
+.contact-email, .contact-news {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.contact-email {
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.contact-email svg, .contact-news svg, .contact-news img, .contact-faq svg { flex: none; }
+.contact-email svg { color: var(--muted); }
+.contact-news small, .contact-email small {
+  display: block;
+  font-weight: 500;
+  font-size: .83rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.contact-email small { margin-bottom: 3px; }
+.contact-faq h2 { margin: 4px 0 12px; }
+.contact-faq details { border-bottom: 1px solid var(--line); }
+.contact-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 0;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.55;
+  list-style: none;
+}
+.contact-faq summary::-webkit-details-marker { display: none; }
+.contact-faq summary svg { color: var(--muted); }
+.contact-faq summary:hover, .contact-faq details[open] svg { color: var(--accent); }
+.contact-faq details[open] svg { transform: rotate(180deg); }
+.contact-faq p { margin: -4px 36px 20px 0; line-height: 1.7; font-size: .94rem; }
+.contact-news {
+  padding: 19px 22px;
+  margin-top: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+}
+.contact-news:hover { border-color: var(--accent); }
+.contact-news svg { margin-left: auto; color: var(--accent); }
+.contact-news small { margin-top: 3px; }
+.contact-dialog {
+  width: min(490px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(20px, 4vw, 32px);
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 28%);
+  overscroll-behavior: contain;
+}
+.contact-dialog::backdrop { background: rgb(3 9 14 / 76%); backdrop-filter: blur(4px); }
+.contact-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.contact-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--muted);
+  cursor: pointer;
+}
+.contact-close:hover { color: var(--text); }
+.contact-form, .contact-success { display: grid; gap: 18px; margin-top: 14px; }
+.contact-form p, .contact-success p { margin: 0; line-height: 1.6; font-size: .92rem; }
+.contact-form > div { display: grid; gap: 7px; }
+.contact-form label { font-size: .9rem; font-weight: 700; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.contact-form textarea { resize: vertical; min-height: 94px; }
+.contact-form [aria-invalid=true] { border-color: var(--danger); }
+.contact-form [role=alert] { color: var(--danger); font-size: .83rem; }
+.contact-form :is(input,textarea)::placeholder { color: var(--muted); }
+.contact-success { text-align: center; margin-top: 24px; }
+.contact-success svg { color: var(--accent); margin: auto; }
+@media (max-width: 800px) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .contact-book { width: 54px; height: 54px; margin-bottom: 18px; }
+  .contact-support .btn { white-space: normal; }
+  .contact-faq summary { padding: 16px 0; }
+  .contact-news { padding: 16px; }
+}
